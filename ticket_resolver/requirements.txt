@@ -1,0 +1,29 @@
+# Core LangChain
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+langchain-huggingface>=0.1.0
+langchain-text-splitters>=0.3.0
+
+# LangGraph (for bonus routing)
+langgraph>=0.2.0
+
+# Embeddings & Vector Store (free — no API key needed)
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+torch>=2.0.0
+
+# Document loading
+pypdf>=5.0.0
+
+# AutoGen (capstone groupchat — not used in default main.py)
+pyautogen>=0.2.0
+
+# Utilities
+python-dotenv>=1.0.0
+tiktoken>=0.7.0
+
+# Bonus: Streamlit UI
+streamlit>=1.40.0

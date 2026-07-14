@@ -1,0 +1,210 @@
+IT SUPPORT KNOWLEDGE BASE — TechCorp IT Department
+Version: 2.1 | Last Updated: July 2026
+Scope: Common IT issues, resolution steps, and SLA targets
+
+========================================================
+CATEGORY: NETWORK
+========================================================
+
+ISSUE: VPN Disconnecting Frequently
+SYMPTOMS: VPN drops after update, disconnects every few minutes, reconnects loop
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Check VPN client version — ensure you have v4.2 or later (download from IT Portal > Software)
+2. Flush DNS cache: open Command Prompt as Admin → run "ipconfig /flushdns"
+3. Restart the VPN adapter: Device Manager > Network Adapters > right-click VPN adapter > Disable, then Enable
+4. Change VPN protocol: in VPN settings, switch from UDP to TCP or vice versa
+5. If issue persists after update, uninstall the current VPN client, restart PC, then reinstall from IT Portal
+6. Whitelist VPN process in your firewall/antivirus settings
+7. Contact IT (ext. 5500) if disconnects continue — may be a server-side routing issue
+SLA: P2 issues resolved within 4 business hours
+
+---
+
+ISSUE: Slow Internet / High Latency on Office Network
+SYMPTOMS: Pages loading slowly, video calls buffering, ping > 200ms
+PRIORITY: P3
+RESOLUTION STEPS:
+1. Run a speed test at fast.com and note results
+2. Disconnect from VPN temporarily to check if that's the bottleneck
+3. Switch from Wi-Fi to wired Ethernet if possible
+4. Check for bandwidth-heavy applications (streaming, large downloads) on your device
+5. Restart your PC's network adapter: Settings > Network > Change adapter options > Disable, then Enable
+6. Submit a ticket with your speed test results, floor, and desk location for network team investigation
+SLA: P3 issues resolved within 24 business hours
+
+---
+
+ISSUE: Cannot Connect to Corporate Wi-Fi (CorpNet)
+SYMPTOMS: Wi-Fi shows connected but no internet, authentication failure
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Ensure your device is enrolled in Endpoint Management (IT Portal > Device Enrollment)
+2. Forget the CorpNet network: Wi-Fi settings > CorpNet > Forget → reconnect and re-enter credentials
+3. Use format: DOMAIN\username for the username field
+4. Check that your Windows/Mac OS is fully updated (Wi-Fi security protocols may require OS updates)
+5. Try connecting to Corp-Guest temporarily to verify general connectivity
+6. If newly onboarded, your device certificate may not be provisioned — email it-helpdesk@corp.com with your employee ID
+SLA: P2 issues resolved within 4 business hours
+
+========================================================
+CATEGORY: APPLICATION
+========================================================
+
+ISSUE: Application Crashing on Startup / Repeated Crashes
+SYMPTOMS: App closes immediately after opening, error popup on launch, freezes at splash screen
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Restart your computer (many startup crashes are resolved by a fresh session)
+2. Check for pending Windows/Mac updates and install them
+3. Clear application cache: navigate to %AppData%\[AppName]\Cache and delete contents
+4. Run as Administrator: right-click the application icon > Run as administrator
+5. Uninstall and reinstall the application from IT Portal (this preserves your data/settings)
+6. Check disk space — applications crash if disk is >90% full; delete temp files via "Disk Cleanup"
+7. Submit a ticket with the exact error message and screenshots for the application team
+SLA: P2 issues resolved within 4 business hours
+
+---
+
+ISSUE: Microsoft 365 / Office Apps Not Activating
+SYMPTOMS: "Unlicensed Product" banner, prompts to sign in repeatedly, features disabled
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Sign out and back in: File > Account > Sign Out, then sign in with your corporate email (user@corp.com)
+2. Run Office repair: Control Panel > Programs > Microsoft 365 > Change > Quick Repair
+3. Clear Office license cache: open Command Prompt as Admin → run "cscript ospp.vbs /dstatusall" in the Office folder
+4. Ensure you're connected to the corporate network or VPN during activation
+5. Check your license assignment in the IT Portal under My Licenses
+6. If still unlicensed after 2 hours, email it-licensing@corp.com with your employee ID and machine name
+SLA: P2 issues resolved within 4 business hours
+
+---
+
+ISSUE: Email Not Syncing / Outlook Stuck
+SYMPTOMS: Emails not downloading, Outlook in "Working Offline" mode, send/receive errors
+PRIORITY: P3
+RESOLUTION STEPS:
+1. Check "Working Offline" status: in Outlook, click Send/Receive tab → verify "Work Offline" is unchecked
+2. Check internet connectivity and VPN status
+3. Create a new Outlook profile: Control Panel > Mail > Show Profiles > Add (keep old profile as backup)
+4. Repair the OST file: close Outlook → run scanpst.exe (search in C:\Program Files\Microsoft Office)
+5. Clear the autocomplete cache if emails are going to wrong addresses: File > Options > Mail > Empty Auto-Complete List
+6. For mobile: remove and re-add the corporate email account in Settings > Mail > Accounts
+SLA: P3 issues resolved within 24 business hours
+
+---
+
+ISSUE: Slow Application Performance / High CPU Usage
+SYMPTOMS: App takes 30+ seconds to load, freezes during use, spinning wheel
+PRIORITY: P3
+RESOLUTION STEPS:
+1. Check Task Manager (Ctrl+Shift+Esc) for CPU/Memory usage — identify which process is consuming resources
+2. Disable startup programs: Task Manager > Startup tab → disable non-essential programs
+3. Check available RAM — if <2GB free, close other applications or contact IT for a RAM upgrade assessment
+4. Update the application to the latest version (IT Portal > Software Updates)
+5. Run Windows built-in Performance Troubleshooter: Settings > Update & Security > Troubleshoot
+6. If a specific database/ERP application is slow, it may be a server-side issue — check IT Status Page first
+SLA: P3 issues resolved within 24 business hours
+
+========================================================
+CATEGORY: ACCESS
+========================================================
+
+ISSUE: Locked Out of Account / Forgot Password
+SYMPTOMS: "Account locked" message, password not accepted, can't log in
+PRIORITY: P1
+RESOLUTION STEPS:
+1. Wait 15 minutes — accounts auto-unlock after 3 failed attempts (15-minute lockout policy)
+2. Use the Self-Service Password Reset portal: reset.corp.com (accessible from any device, even personal)
+3. If MFA device is also lost/unavailable, call IT Emergency Line: +1-800-CORP-ITC (24/7 for P1)
+4. IT will verify your identity via your employee ID + last 4 digits of employee badge
+5. Temporary access will be granted within 30 minutes for P1 account lockouts
+6. Change your password within 4 hours of getting temporary access
+SLA: P1 issues resolved within 1 business hour (24/7 support)
+
+---
+
+ISSUE: No Access to Shared Drive / Network Folder
+SYMPTOMS: "Access denied" on network share, folder not visible, permission error
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Confirm you are connected to the corporate network or VPN
+2. Verify the correct path format: \\corpserver\SharedDrive\FolderName
+3. Check your access group membership: IT Portal > My Access > Groups — you should be in the relevant security group
+4. Request access: IT Portal > Access Requests > New Request → select the shared drive and business justification
+5. Access requests require manager approval (usually within 4 hours during business hours)
+6. If you had access before and lost it, it may have expired (annual review) — resubmit an access request
+SLA: P2 issues resolved within 4 business hours; access provisioning within 4 hours after manager approval
+
+---
+
+ISSUE: Multi-Factor Authentication (MFA) Not Working
+SYMPTOMS: MFA code rejected, authenticator app not generating codes, SMS not arriving
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Check phone clock sync — MFA codes are time-based; go to authenticator app settings > sync time
+2. Try the "Use a different method" option on the login page (switch between app/SMS/call)
+3. Use backup codes: IT Portal > Security > MFA > View Backup Codes (if you saved them during setup)
+4. If phone is lost: call IT at ext. 5500 to temporarily disable MFA for 24 hours using identity verification
+5. To re-enroll MFA: IT Portal > Security > MFA > Re-enroll (requires being on corporate network)
+6. Corporate standard: Microsoft Authenticator app is preferred over SMS for security
+SLA: P2 issues resolved within 4 business hours
+
+========================================================
+CATEGORY: HARDWARE
+========================================================
+
+ISSUE: Laptop Screen Flickering or Display Issues
+SYMPTOMS: Screen flickers, black screen intermittently, lines across display, dim screen
+PRIORITY: P2
+RESOLUTION STEPS:
+1. Update display drivers: Device Manager > Display Adapters > right-click > Update Driver
+2. Check display refresh rate: Display Settings > Advanced Display > set to recommended (usually 60Hz or 120Hz)
+3. If using external monitor: try a different cable (HDMI/DisplayPort) or port
+4. Disable hardware acceleration: in Chrome/apps, go to Settings > Advanced > System > turn off hardware acceleration
+5. If screen flickers when plugged in, check power settings: Power Options > Change plan settings > adjust display brightness
+6. For persistent flickering: issue a hardware replacement request via IT Portal > Hardware > New Request
+SLA: P2 issues resolved within 4 business hours; hardware replacement within 2 business days
+
+---
+
+ISSUE: Keyboard / Mouse Not Working
+SYMPTOMS: Keys not registering, mouse cursor frozen, wireless device not pairing
+PRIORITY: P3
+RESOLUTION STEPS:
+1. For wireless devices: replace batteries and re-pair (hold pairing button for 5 seconds)
+2. Try a different USB port (avoid USB hubs — plug directly into laptop)
+3. Restart HID service: search "Device Manager" > Human Interface Devices > right-click USB Input Device > Disable, then Enable
+4. For Bluetooth: toggle Bluetooth off and on in Settings > Devices > Bluetooth
+5. Test the device on another computer to confirm if hardware fault
+6. If hardware failure confirmed, submit a replacement request via IT Portal > Hardware > New Request
+SLA: P3 issues resolved within 24 business hours; loaner equipment available for P2+ escalations
+
+---
+
+ISSUE: Laptop Battery Draining Quickly
+SYMPTOMS: Battery drops from 100% to 20% in 2-3 hours, won't hold charge
+PRIORITY: P3
+RESOLUTION STEPS:
+1. Check battery health: Windows: powercfg /batteryreport in Command Prompt; Mac: hold Option > Apple menu > System Information > Power
+2. Reduce screen brightness to 50-60% and enable battery saver mode
+3. Disable unnecessary background apps: Task Manager > Startup and Background Apps
+4. Change power plan: Control Panel > Power Options > select "Balanced" instead of "High Performance"
+5. Calibrate battery: charge to 100%, then drain fully, then charge to 100% again without interruption
+6. If battery health < 50% or laptop is >2 years old, request battery replacement via IT Portal > Hardware > Battery Replacement
+SLA: P3 issues resolved within 24 business hours; battery replacement within 3 business days
+
+---
+
+ISSUE: Computer Won't Power On / Boot Issues
+SYMPTOMS: Pressing power button does nothing, stuck on boot logo, BSOD on startup
+PRIORITY: P1
+RESOLUTION STEPS:
+1. Ensure the power cable is securely connected; try a different power outlet
+2. For laptops: hold power button for 10 seconds to force shutdown, then press once to restart
+3. Disconnect all external devices (USB, monitors, docks) and try powering on with just the power cable
+4. If BSOD: note the error code and restart; Windows may auto-repair on the next boot
+5. Boot into Safe Mode: press F8 during startup (Windows) or hold Shift+Restart
+6. If none of the above work: call IT Emergency Line immediately (+1-800-CORP-ITC) — P1 hardware failure gets immediate on-site support
+7. IT will arrange a loaner device within 2 hours for P1 hardware failures during business hours
+SLA: P1 issues resolved within 1 business hour; loaner within 2 hours

@@ -1,0 +1,9 @@
+TICKET 1: My VPN keeps disconnecting every 10–15 minutes after the latest Windows update rolled out yesterday. This is severely impacting my work on the JPMC transmission project — I can't maintain a stable connection to the internal servers.
+
+TICKET 2: I'm completely locked out of my account. I've tried my password three times and now it says the account is locked. I have a client demo in 45 minutes and I desperately need access.
+
+TICKET 3: My laptop screen has been flickering intermittently since this morning. It flickers for 2-3 seconds every half hour or so. It's still usable but quite distracting during video calls.
+
+TICKET 4: When I try to open the shared marketing drive at \\corpserver\Marketing\Campaigns, I get an "Access Denied" error. I used to have access last month. I need the Q3 campaign assets urgently.
+
+TICKET 5: Microsoft Teams keeps crashing every time I try to join a meeting. It loads for a few seconds then just closes. I've restarted my laptop twice and it keeps happening. I'm missing important standup meetings.
